@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Khushi ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;background:#05030a;color:#fff;
+  font-family:Arial,sans-serif;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-5;
+  background:
+  radial-gradient(circle at 12% 18%,#ff149344,transparent 28%),
+  radial-gradient(circle at 88% 76%,#8b3dff44,transparent 30%),
+  linear-gradient(135deg,#05030a,#130719 55%,#05030a);
+}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.15}to{opacity:1;transform:scale(1.5)}}
+
+/* Gate */
+#gate{
+ position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:#05030af5;backdrop-filter:blur(18px);transition:.7s
+}
+.gateBox{
+ width:min(520px,95%);padding:40px 28px;text-align:center;border-radius:30px;
+ border:1px solid #ff4da688;background:linear-gradient(145deg,#ff149315,#8b3dff18);
+ box-shadow:0 0 70px #ff149933,inset 0 0 35px #ffffff05
+}
+.lock{font-size:62px;animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.gateBox h1{font-size:34px;margin:12px 0}
+.gateBox p{color:#cfc5ce;line-height:1.6}
+#password{
+ width:100%;padding:16px;margin:20px 0 10px;border-radius:15px;border:1px solid #ffffff22;
+ background:#08060d;color:#fff;outline:none;text-align:center;font-size:18px
+}
+#password:focus{border-color:#ff4da6;box-shadow:0 0 22px #ff149933}
+.btn{
+ border:0;padding:14px 27px;border-radius:50px;color:#fff;
+ background:linear-gradient(90deg,#ff1493,#8b3dff);font-weight:bold;font-size:16px;
+ cursor:pointer;box-shadow:0 0 25px #ff149355;transition:.25s
+}
+.btn:hover{transform:scale(1.06);box-shadow:0 0 38px #ff149388}
+#error{height:22px;color:#ff709f;font-size:14px;margin-top:7px}
+
+/* Layout */
+.wrap{width:min(1080px,94%);margin:auto;padding:28px 0 80px}
+.hidden{display:none!important}
+
+/* Terminal */
+.terminal{
+ min-height:150px;padding:22px;border-radius:20px;border:1px solid #00ff9d55;
+ background:#04040acc;color:#00ff9d;font:15px/1.8 Consolas,monospace;
+ box-shadow:0 0 35px #00ff9d12;white-space:pre-wrap
+}
+.cursor{animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Hero */
+.hero{text-align:center;padding:55px 10px 35px;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.cake{font-size:78px;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-9px)}}
+.hero h2{
+ font-size:clamp(48px,9vw,94px);line-height:.98;margin:12px 0;
+ background:linear-gradient(90deg,#ff4da6,#fff,#bd68ff,#ff4da6);background-size:300%;
+ -webkit-background-clip:text;color:transparent;animation:gradient 4s linear infinite
+}
+@keyframes gradient{to{background-position:300%}}
+.hero p{font-size:19px;color:#ffd3e7;margin:16px 0}
+
+/* Section */
+.title{text-align:center;margin:48px 0 20px;font-size:31px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.photo{
+ position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:22px;
+ border:1px solid #ffffff20;background:#111;box-shadow:0 18px 45px #0008
+}
+.photo:nth-child(3n+1){transform:rotate(-1deg)}
+.photo:nth-child(3n){transform:rotate(1deg)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.photo:hover img{transform:scale(1.08)}
+.photo:after{content:"❤️";position:absolute;right:12px;bottom:10px;font-size:25px;filter:drop-shadow(0 2px 5px #000)}
+
+/* Slider */
+.slider{
+ max-width:560px;margin:auto;position:relative;overflow:hidden;border-radius:25px;
+ border:1px solid #ff4da655;box-shadow:0 20px 65px #0009
+}
+.slider img{display:block;width:100%;height:650px;object-fit:cover;transition:opacity .35s}
+.caption{
+ position:absolute;left:0;right:0;bottom:0;padding:35px 18px 18px;
+ background:linear-gradient(transparent,#000d);text-align:center;font-size:18px
+}
+.controls{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 12px}
+.arrow{width:46px;height:46px;border:0;border-radius:50%;background:#0009;color:#fff;font-size:31px;cursor:pointer}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.memory{padding:25px;border-radius:20px;background:#ffffff08;border:1px solid #ffffff15}
+.memory span{color:#ff70b2;font:13px Consolas,monospace}
+.memory h3{margin:8px 0;font-size:21px}
+.memory p{color:#cfc5ce;line-height:1.65}
+
+/* Letter */
+.letter{
+ max-width:900px;margin:auto;padding:38px;border-radius:25px;
+ background:linear-gradient(145deg,#fff9fc,#ffe8f3);color:#392531;
+ box-shadow:0 25px 80px #0009;animation:openLetter 1.4s ease both
+}
+@keyframes openLetter{from{opacity:0;transform:rotateX(-70deg)}to{opacity:1;transform:rotateX(0)}}
+.letter h3{text-align:center;color:#a52d66;font:32px Georgia,serif;margin-bottom:25px}
+.letter p{font:18px/1.9 Georgia,serif;margin-bottom:18px}
+.signature{text-align:right;color:#a52d66;font-weight:bold}
+
+/* Music */
+.music{
+ max-width:800px;margin:30px auto;padding:20px;border-radius:20px;
+ border:1px solid #ffffff15;background:#ffffff07;text-align:center
+}
+.music p{color:#aaa;margin-bottom:12px;font-size:14px}
+.music audio{width:min(450px,100%)}
+
+/* Final */
+.final{text-align:center;padding:45px 10px}
+.finalMessage{margin-top:25px;font-size:21px;line-height:1.75;color:#ffb6d8}
+
+/* Floating */
+.balloon{
+ position:fixed;bottom:-100px;width:50px;height:65px;border-radius:50%;z-index:500;
+ pointer-events:none;animation:fly linear forwards
+}
+.balloon:after{content:"";position:absolute;width:1px;height:90px;background:#aaa;left:50%;top:63px}
+@keyframes fly{to{transform:translateY(-120vh)}}
+.heart{
+ position:fixed;bottom:-30px;z-index:600;pointer-events:none;font-size:25px;
+ animation:heartFly 4s linear forwards
+}
+@keyframes heartFly{to{transform:translateY(-110vh) rotate(360deg) scale(1.5);opacity:0}}
+
+/* Responsive */
+@media(max-width:700px){
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .timeline{grid-template-columns:1fr}
+ .letter{padding:24px}
+ .letter p{font-size:16px}
+ .slider img{height:520px}
+ .terminal{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="gate">
+ <div class="gateBox">
+  <div class="lock">🔐</div>
+  <h1>For Khushi ❤️</h1>
+  <p>This is a private birthday surprise.<br>Enter the secret code to unlock it.</p>
+  <input id="password" type="password" placeholder="Enter secret code" autocomplete="off">
+  <button class="btn" onclick="unlock()">🔓 Unlock My Surprise</button>
+  <div id="error"></div>
+ </div>
+</div>
+
+<div id="stars"></div>
+
+<div class="wrap">
+
+ <div class="terminal">
+  <span id="terminalText"></span><span class="cursor">█</span>
+ </div>
+
+ <section class="hero hidden" id="hero">
+  <div class="cake">🎂</div>
+  <h2>Happy Birthday<br>Khushi ❤️</h2>
+  <p>Today is all about your beautiful smile. ✨</p>
+  <button class="btn" onclick="openSurprise()">🎁 Open Your Surprise</button>
+ </section>
+
+ <main id="content" class="hidden">
+
+  <h2 class="title">📸 Beautiful Memories</h2>
+
+  <div class="gallery">
+   <div class="photo"><img src="khushi_1.jpg" alt="Khushi memory 1"></div>
+   <div class="photo"><img src="khushi_2.jpg" alt="Khushi memory 2"></div>
+   <div class="photo"><img src="khushi_3.jpg" alt="Khushi memory 3"></div>
+   <div class="photo"><img src="khushi_4.jpg" alt="Khushi memory 4"></div>
+   <div class="photo"><img src="khushi_5.jpg" alt="Khushi memory 5"></div>
+   <div class="photo"><img src="khushi_6.jpg" alt="Khushi memory 6"></div>
+   <div class="photo"><img src="khushi_7.jpg" alt="Khushi memory 7"></div>
+  </div>
+
+  <h2 class="title">🎞️ Memory Slideshow</h2>
+
+  <div class="slider">
+   <img id="slideImage" src="khushi_1.jpg" alt="Birthday memory">
+   <div class="caption" id="caption">A beautiful memory ❤️</div>
+   <div class="controls">
+    <button class="arrow" onclick="previousPhoto()">‹</button>
+    <button class="arrow" onclick="nextPhoto()">›</button>
+   </div>
+  </div>
+
+  <h2 class="title">✨ Little Moments</h2>
+
+  <div class="timeline">
+   <div class="memory"><span>01</span><h3>That Smile ❤️</h3><p>Kuch smiles sirf photos mein nahi, memories mein bhi reh jaati hain.</p></div>
+   <div class="memory"><span>02</span><h3>Beautiful Memories ✨</h3><p>Har picture apne andar ek beautiful moment lekar aati hai.</p></div>
+   <div class="memory"><span>03</span><h3>Simple Moments 💕</h3><p>Kabhi-kabhi simple moments hi sabse special memories ban jaate hain.</p></div>
+   <div class="memory"><span>04</span><h3>Keep Smiling 🌸</h3><p>Bas aise hi hamesha smile karti rehna, because your smile is precious.</p></div>
+  </div>
+
+  <h2 class="title">💌 A Letter For You</h2>
+
+  <div class="letter">
+   <h3>Dear Khushi ❤️</h3>
+
+   <p>
+    Aaj ka din mere liye bhi bahut special hai, kyunki aaj us insaan ka birthday hai
+    jo meri life mein apni ek alag hi jagah rakhti hai.
+   </p>
+
+   <p>
+    Main shayad har baar words mein perfectly express na kar paun ki tum mere liye kitni
+    important ho, lekin dil se ek baat zaroor kehna chahta hoon —
+    <strong>tumhari presence meri life ko aur beautiful banati hai.</strong> ❤️
+   </p>
+
+   <p>
+    Tumhari smile, tumhari chhoti-chhoti baatein, tumhara nature aur tumhare saath
+    bitaaye hue moments mere liye bahut precious hain.
+   </p>
+
+   <p>
+    Birthday par meri sabse special wish hai ki tum hamesha khush raho, tumhare face par
+    ye beautiful smile hamesha bani rahe, tumhare saare dreams poore hon aur life tumhe
+    woh sab de jo tum deserve karti ho.
+   </p>
+
+   <p>
+    Jab bhi life difficult lage, bas yaad rakhna ki tum usse face karne se kahin zyada
+    strong ho. Tumhare andar bahut saari possibilities hain aur mujhe hope hai ki tumhara
+    future bahut beautiful hoga. ✨
+   </p>
+
+   <p>
+    Main chahta hoon ki aane wale saalon mein tumhare paas bahut saari beautiful memories hon.
+    Aisi memories jinhe yaad karke tum bina wajah smile kar do.
+   </p>
+
+   <p>
+    So today, forget all the worries for a while, enjoy your day, smile as much as you can
+    and remember one thing:
+    <strong>You are genuinely special. ❤️</strong>
+   </p>
+
+   <p>
+    Once again...
+    <strong>Happy Birthday Khushi! 🎂💖</strong>
+   </p>
+
+   <p class="signature">Always wishing the best for you ❤️</p>
+  </div>
+
+  <div class="music">
+   <p>🎵 Optional: apna music file isi folder mein <b>birthday.mp3</b> naam se rakho.</p>
+   <audio id="music" controls loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+   </audio>
+  </div>
+
+  <div class="final">
+   <button class="btn" onclick="finalSurprise()">💖 One Last Surprise</button>
+   <div id="finalMessage" class="finalMessage"></div>
+  </div>
+
+ </main>
+</div>
+
+<script>
+const SECRET_CODE="2817";
+
+function unlock(){
+ const input=document.getElementById("password");
+ const error=document.getElementById("error");
+
+ if(input.value.trim()===SECRET_CODE){
+  const gate=document.getElementById("gate");
+  gate.style.opacity="0";
+  setTimeout(()=>{
+   gate.remove();
+   document.getElementById("hero").classList.remove("hidden");
+   balloons(20);
+   hearts(20);
+  },700);
+ }else{
+  error.textContent="❌ Wrong code... try again ❤️";
+ }
+}
+
+document.getElementById("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter") unlock();
+});
+
+/* Terminal typing */
+const lines=[
+ "> booting birthday.exe...",
+ "> loading memories...",
+ "> searching for someone special...",
+ "> person found: KHUSHI ❤️",
+ "> loading 7 beautiful memories...",
+ "> preparing surprise...",
+ "> 99%...",
+ "> 100% COMPLETE!",
+ ">",
+ "> SYSTEM MESSAGE:",
+ "> HAPPY BIRTHDAY KHUSHI 🎂"
+];
+
+let line=0,char=0;
+
+function typeTerminal(){
+ const el=document.getElementById("terminalText");
+
+ if(line<lines.length){
+  if(char<lines[line].length){
+   el.textContent+=lines[line][char++];
+   setTimeout(typeTerminal,28);
+  }else{
+   el.innerHTML+="<br>";
+   line++;char=0;
+   setTimeout(typeTerminal,170);
+  }
+ }
+}
+typeTerminal();
+
+/* Stars */
+for(let i=0;i<100;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*2+"s";
+ document.getElementById("stars").appendChild(s);
+}
+
+/* Photos */
+const photos=[
+ ["khushi_1.jpg","A beautiful beginning ❤️"],
+ ["khushi_2.jpg","That beautiful smile ✨"],
+ ["khushi_3.jpg","A memory worth keeping 💖"],
+ ["khushi_4.jpg","A little black & white magic 🖤"],
+ ["khushi_5.jpg","Just being you 🌸"],
+ ["khushi_6.jpg","Another beautiful moment 💕"],
+ ["khushi_7.jpg","One more reason to smile 🎂"]
+];
+
+let current=0;
+
+function showPhoto(i){
+ current=(i+photos.length)%photos.length;
+ document.getElementById("slideImage").src=photos[current][0];
+ document.getElementById("caption").textContent=photos[current][1];
+}
+
+function nextPhoto(){showPhoto(current+1)}
+function previousPhoto(){showPhoto(current-1)}
+
+let sliderTimer;
+
+function startSlider(){
+ clearInterval(sliderTimer);
+ sliderTimer=setInterval(nextPhoto,4500);
+}
+
+function openSurprise(){
+ document.getElementById("content").classList.remove("hidden");
+ document.getElementById("content").scrollIntoView({behavior:"smooth"});
+ balloons(25);
+ hearts(35);
+ startSlider();
+
+ const music=document.getElementById("music");
+ music.play().catch(()=>{});
+}
+
+function balloons(n){
+ const colors=["#ff1493","#9b30ff","#00d9ff","#ffd43b","#00ff9d"];
+
+ for(let i=0;i<n;i++){
+  const b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"%";
+  b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration=5+Math.random()*5+"s";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),12000);
+ }
+}
+
+function hearts(n){
+ const icons=["❤️","💖","💕","💗","✨"];
+
+ for(let i=0;i<n;i++){
+  setTimeout(()=>{
+   const h=document.createElement("div");
+   h.className="heart";
+   h.textContent=icons[Math.floor(Math.random()*icons.length)];
+   h.style.left=Math.random()*100+"%";
+   h.style.animationDuration=3+Math.random()*3+"s";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),6500);
+  },i*55);
+ }
+}
+
+function finalSurprise(){
+ document.getElementById("finalMessage").innerHTML=`
+ 🎉 Surprise Unlocked! 🎉
+ <br><br>
+ Khushi, hamesha smile karti rehna,
+ because your smile is priceless. ❤️
+ <br><br>
+ May your life be filled with happiness,
+ success, love and beautiful memories.
+ <br><br>
+ 🎂 HAPPY BIRTHDAY KHUSHI 🎂
+ <br>
+ 💖✨❤️✨💖
+ `;
+ hearts(100);
+ balloons(35);
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight") nextPhoto();
+ if(e.key==="ArrowLeft") previousPhoto();
+});
+</script>
+
+</body>
+</html>
